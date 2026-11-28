@@ -1,0 +1,79 @@
+/* AutoSymlink — fr */
+
+"action.moveAndLink" = "Déplacer et lier";
+"action.restore" = "Restaurer";
+
+"app.addFolder" = "Ajouter un dossier…";
+"app.noFolders" = "Aucun dossier trouvé. Ouvrez l’app une fois ou ajoutez un dossier manuellement.";
+"app.pending" = "En attente";
+"app.pending.help" = "Sera lié quand vous quitterez l’app";
+"app.summary.broken" = "Rompus : %ld";
+"app.summary.linked" = "Liés : %ld";
+"app.summary.local" = "Locaux : %ld";
+"app.summary.none" = "Aucun dossier de données trouvé";
+
+"common.cancel" = "Annuler";
+
+"confirm.message" = "Dossiers à déplacer : %1$ld. Ils seront déplacés vers %2$@ et remplacés par des liens symboliques. Quittez l’app avant de continuer.";
+"confirm.title" = "Déplacer les données de %@ ?";
+
+"destination.choose" = "Choisir…";
+"destination.notSet" = "Non défini — choisissez où stocker les données des apps";
+"destination.reveal" = "Afficher dans le Finder";
+"destination.title" = "Dossier de destination";
+"destination.unavailable" = "Indisponible — le disque est-il connecté ?";
+
+"error.alreadySymlink" = "%@ est déjà un lien symbolique.";
+"error.chooseDestinationFirst" = "Choisissez d’abord un dossier de destination.";
+"error.destinationExists" = "Un élément existe déjà à la destination : %@. Déplacez-le ou supprimez-le avant de continuer.";
+"error.destinationInLibrary" = "Choisissez un dossier hors de ~/Library qui ne soit pas votre dossier personnel.";
+"error.destinationInsideSource" = "Le dossier de destination ne peut pas se trouver dans le dossier déplacé.";
+"error.destinationUnavailable" = "Le dossier de destination n’est pas disponible : %@. Le disque est-il connecté ?";
+"error.launchAtLogin" = "Impossible de modifier l’ouverture à la connexion : %@";
+"error.notASymlink" = "%@ n’est pas un lien symbolique.";
+"error.quitBeforeRestore" = "Quittez %@ avant de restaurer ses données.";
+"error.targetMissing" = "La cible du lien est introuvable : %@. Le disque est-il connecté ?";
+
+"folder.broken" = "Lien rompu → %@";
+"folder.local" = "Sur ce Mac";
+"folder.localSize" = "Sur ce Mac · %@";
+"folder.remove.help" = "Retirer de la liste (ne supprime rien)";
+"folder.reveal.help" = "Afficher dans le Finder";
+
+"folderKind.applicationSupport" = "Application Support";
+"folderKind.custom" = "Manuel";
+"folderKind.home" = "Dossier personnel";
+
+"main.footer" = "%1$ld apps · %2$ld en attente";
+"main.launchAtLogin" = "Ouvrir à l’ouverture de session";
+"main.noMatches" = "Aucune app ne correspond.";
+"main.onlyWithData" = "Seulement les apps avec données";
+"main.rescan.help" = "Analyser à nouveau les apps";
+"main.scanning" = "Recherche des apps…";
+"main.search" = "Rechercher des apps";
+
+"menu.open" = "Ouvrir AutoSymlink…";
+"menu.pending" = "Apps en attente de liaison : %ld";
+"menu.quit" = "Quitter AutoSymlink";
+"menu.rescan" = "Analyser à nouveau les apps";
+
+"message.appRunningPending" = "%@ est ouverte. Ses données seront déplacées automatiquement quand vous la quitterez.";
+"message.destinationSet" = "Destination : %@";
+"message.linked" = "%1$@ : dossiers déplacés et liés : %2$ld";
+"message.newAppPendingNoDestination" = "Choisissez un dossier de destination. L’app a été ajoutée à la liste d’attente.";
+"message.restored" = "%@ a retrouvé son emplacement d’origine.";
+
+"notification.action.ignore" = "Plus tard";
+"notification.action.link" = "Déplacer et lier";
+"notification.error.title" = "Problème avec %@";
+"notification.linked.body" = "Dossiers déplacés vers la destination : %ld";
+"notification.linked.title" = "Données de %@ liées";
+"notification.newApp.body" = "Déplacer ses données (Application Support et dossier personnel) vers la destination et laisser des liens symboliques ?";
+"notification.newApp.title" = "Nouvelle app : %@";
+"notification.waiting.body" = "Ses données seront déplacées après la première ouverture puis fermeture de l’app.";
+"notification.waiting.title" = "%@ en attente";
+
+"panel.addFolder.prompt" = "Ajouter";
+"panel.addFolder.title" = "Ajouter un dossier de données pour %@";
+"panel.destination.prompt" = "Utiliser ce dossier";
+"panel.destination.title" = "Choisissez où stocker les données de vos apps";

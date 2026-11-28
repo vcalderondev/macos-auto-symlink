@@ -1,0 +1,79 @@
+/* AutoSymlink — pt-BR */
+
+"action.moveAndLink" = "Mover e vincular";
+"action.restore" = "Restaurar";
+
+"app.addFolder" = "Adicionar pasta…";
+"app.noFolders" = "Nenhuma pasta encontrada. Abra o app uma vez ou adicione uma pasta manualmente.";
+"app.pending" = "Pendente";
+"app.pending.help" = "Será vinculado quando você encerrar o app";
+"app.summary.broken" = "Quebrados: %ld";
+"app.summary.linked" = "Vinculadas: %ld";
+"app.summary.local" = "Locais: %ld";
+"app.summary.none" = "Nenhuma pasta de dados encontrada";
+
+"common.cancel" = "Cancelar";
+
+"confirm.message" = "Pastas a mover: %1$ld. Elas serão movidas para %2$@ e substituídas por links simbólicos. Encerre o app antes de continuar.";
+"confirm.title" = "Mover os dados de %@?";
+
+"destination.choose" = "Escolher…";
+"destination.notSet" = "Não definida — escolha onde guardar os dados dos apps";
+"destination.reveal" = "Mostrar no Finder";
+"destination.title" = "Pasta de destino";
+"destination.unavailable" = "Indisponível — o disco está conectado?";
+
+"error.alreadySymlink" = "%@ já é um link simbólico.";
+"error.chooseDestinationFirst" = "Escolha primeiro uma pasta de destino.";
+"error.destinationExists" = "Já existe algo no destino: %@. Mova ou apague antes de continuar.";
+"error.destinationInLibrary" = "Escolha uma pasta fora de ~/Library que não seja sua pasta de usuário.";
+"error.destinationInsideSource" = "A pasta de destino não pode estar dentro da pasta que está sendo movida.";
+"error.destinationUnavailable" = "A pasta de destino não está disponível: %@. O disco está conectado?";
+"error.launchAtLogin" = "Não foi possível alterar o item de início: %@";
+"error.notASymlink" = "%@ não é um link simbólico.";
+"error.quitBeforeRestore" = "Encerre o %@ antes de restaurar os dados.";
+"error.targetMissing" = "O destino do link não foi encontrado: %@. O disco está conectado?";
+
+"folder.broken" = "Link quebrado → %@";
+"folder.local" = "Neste Mac";
+"folder.localSize" = "Neste Mac · %@";
+"folder.remove.help" = "Remover da lista (não apaga nada)";
+"folder.reveal.help" = "Mostrar no Finder";
+
+"folderKind.applicationSupport" = "Application Support";
+"folderKind.custom" = "Manual";
+"folderKind.home" = "Pasta de usuário";
+
+"main.footer" = "%1$ld apps · %2$ld pendentes";
+"main.launchAtLogin" = "Abrir ao iniciar sessão";
+"main.noMatches" = "Nenhum aplicativo corresponde.";
+"main.onlyWithData" = "Só apps com dados";
+"main.rescan.help" = "Buscar aplicativos novamente";
+"main.scanning" = "Procurando aplicativos…";
+"main.search" = "Buscar aplicativos";
+
+"menu.open" = "Abrir o AutoSymlink…";
+"menu.pending" = "Apps aguardando vinculação: %ld";
+"menu.quit" = "Encerrar o AutoSymlink";
+"menu.rescan" = "Buscar aplicativos novamente";
+
+"message.appRunningPending" = "O %@ está aberto. Os dados serão movidos automaticamente quando você o encerrar.";
+"message.destinationSet" = "Destino: %@";
+"message.linked" = "%1$@: pastas movidas e vinculadas: %2$ld";
+"message.newAppPendingNoDestination" = "Escolha uma pasta de destino. O app foi adicionado à lista de pendentes.";
+"message.restored" = "%@ voltou ao local original.";
+
+"notification.action.ignore" = "Agora não";
+"notification.action.link" = "Mover e vincular";
+"notification.error.title" = "Problema com %@";
+"notification.linked.body" = "Pastas movidas para o destino: %ld";
+"notification.linked.title" = "Dados do %@ vinculados";
+"notification.newApp.body" = "Mover os dados (Application Support e pasta de usuário) para o destino e deixar links simbólicos?";
+"notification.newApp.title" = "Novo aplicativo: %@";
+"notification.waiting.body" = "Os dados serão movidos depois que você abrir o app pela primeira vez e encerrá-lo.";
+"notification.waiting.title" = "%@ em espera";
+
+"panel.addFolder.prompt" = "Adicionar";
+"panel.addFolder.title" = "Adicione uma pasta de dados do %@";
+"panel.destination.prompt" = "Usar esta pasta";
+"panel.destination.title" = "Escolha onde guardar os dados dos aplicativos";

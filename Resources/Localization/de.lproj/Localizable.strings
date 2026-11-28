@@ -1,0 +1,79 @@
+/* AutoSymlink — de */
+
+"action.moveAndLink" = "Verschieben & verknüpfen";
+"action.restore" = "Wiederherstellen";
+
+"app.addFolder" = "Ordner hinzufügen …";
+"app.noFolders" = "Keine Ordner gefunden. Öffne die App einmal oder füge einen Ordner manuell hinzu.";
+"app.pending" = "Ausstehend";
+"app.pending.help" = "Wird verknüpft, sobald du die App beendest";
+"app.summary.broken" = "Defekt: %ld";
+"app.summary.linked" = "Verknüpft: %ld";
+"app.summary.local" = "Lokal: %ld";
+"app.summary.none" = "Keine Datenordner gefunden";
+
+"common.cancel" = "Abbrechen";
+
+"confirm.message" = "Zu verschiebende Ordner: %1$ld. Sie werden nach %2$@ verschoben und durch symbolische Links ersetzt. Beende die App, bevor du fortfährst.";
+"confirm.title" = "Daten von %@ verschieben?";
+
+"destination.choose" = "Auswählen …";
+"destination.notSet" = "Nicht festgelegt – wähle, wo die App-Daten gespeichert werden";
+"destination.reveal" = "Im Finder zeigen";
+"destination.title" = "Zielordner";
+"destination.unavailable" = "Nicht verfügbar – ist das Laufwerk angeschlossen?";
+
+"error.alreadySymlink" = "%@ ist bereits ein symbolischer Link.";
+"error.chooseDestinationFirst" = "Wähle zuerst einen Zielordner.";
+"error.destinationExists" = "Am Ziel existiert bereits etwas: %@. Verschiebe oder lösche es, bevor du fortfährst.";
+"error.destinationInLibrary" = "Wähle einen Ordner außerhalb von ~/Library, der nicht dein Benutzerordner ist.";
+"error.destinationInsideSource" = "Der Zielordner darf nicht im verschobenen Ordner liegen.";
+"error.destinationUnavailable" = "Der Zielordner ist nicht verfügbar: %@. Ist das Laufwerk angeschlossen?";
+"error.launchAtLogin" = "Anmeldeobjekt konnte nicht geändert werden: %@";
+"error.notASymlink" = "%@ ist kein symbolischer Link.";
+"error.quitBeforeRestore" = "Beende %@, bevor du die Daten wiederherstellst.";
+"error.targetMissing" = "Das Ziel des Links wurde nicht gefunden: %@. Ist das Laufwerk angeschlossen?";
+
+"folder.broken" = "Defekter Link → %@";
+"folder.local" = "Auf diesem Mac";
+"folder.localSize" = "Auf diesem Mac · %@";
+"folder.remove.help" = "Aus der Liste entfernen (löscht nichts)";
+"folder.reveal.help" = "Im Finder zeigen";
+
+"folderKind.applicationSupport" = "Application Support";
+"folderKind.custom" = "Manuell";
+"folderKind.home" = "Benutzerordner";
+
+"main.footer" = "%1$ld Apps · %2$ld ausstehend";
+"main.launchAtLogin" = "Beim Anmelden öffnen";
+"main.noMatches" = "Keine passenden Apps.";
+"main.onlyWithData" = "Nur Apps mit Daten";
+"main.rescan.help" = "Apps erneut durchsuchen";
+"main.scanning" = "Apps werden gesucht …";
+"main.search" = "Apps suchen";
+
+"menu.open" = "AutoSymlink öffnen …";
+"menu.pending" = "Apps, die auf Verknüpfung warten: %ld";
+"menu.quit" = "AutoSymlink beenden";
+"menu.rescan" = "Apps erneut durchsuchen";
+
+"message.appRunningPending" = "%@ ist geöffnet. Die Daten werden automatisch verschoben, sobald du die App beendest.";
+"message.destinationSet" = "Ziel: %@";
+"message.linked" = "%1$@: verschobene und verknüpfte Ordner: %2$ld";
+"message.newAppPendingNoDestination" = "Wähle einen Zielordner. Die App wurde zur Warteliste hinzugefügt.";
+"message.restored" = "%@ ist wieder am ursprünglichen Ort.";
+
+"notification.action.ignore" = "Nicht jetzt";
+"notification.action.link" = "Verschieben & verknüpfen";
+"notification.error.title" = "Problem mit %@";
+"notification.linked.body" = "Ordner ans Ziel verschoben: %ld";
+"notification.linked.title" = "Daten von %@ verknüpft";
+"notification.newApp.body" = "Daten (Application Support und Benutzerordner) ans Ziel verschieben und symbolische Links hinterlassen?";
+"notification.newApp.title" = "Neue App: %@";
+"notification.waiting.body" = "Die Daten werden verschoben, nachdem du die App zum ersten Mal geöffnet und beendet hast.";
+"notification.waiting.title" = "%@ wartet";
+
+"panel.addFolder.prompt" = "Hinzufügen";
+"panel.addFolder.title" = "Datenordner für %@ hinzufügen";
+"panel.destination.prompt" = "Diesen Ordner verwenden";
+"panel.destination.title" = "Wähle, wo die Daten deiner Apps gespeichert werden";

@@ -1,0 +1,79 @@
+/* AutoSymlink — es */
+
+"action.moveAndLink" = "Mover y enlazar";
+"action.restore" = "Restaurar";
+
+"app.addFolder" = "Añadir carpeta…";
+"app.noFolders" = "No se encontraron carpetas. Abre la app una vez o añade una carpeta manualmente.";
+"app.pending" = "Pendiente";
+"app.pending.help" = "Se enlazará cuando cierres la app";
+"app.summary.broken" = "Rotos: %ld";
+"app.summary.linked" = "Enlazadas: %ld";
+"app.summary.local" = "Locales: %ld";
+"app.summary.none" = "Sin carpetas de datos detectadas";
+
+"common.cancel" = "Cancelar";
+
+"confirm.message" = "Carpetas a mover: %1$ld. Se moverán a %2$@ y se sustituirán por enlaces simbólicos. Cierra la app antes de continuar.";
+"confirm.title" = "¿Mover los datos de %@?";
+
+"destination.choose" = "Elegir…";
+"destination.notSet" = "Sin configurar: elige dónde guardar los datos de las apps";
+"destination.reveal" = "Mostrar en Finder";
+"destination.title" = "Carpeta de destino";
+"destination.unavailable" = "No disponible: ¿está conectado el disco?";
+
+"error.alreadySymlink" = "%@ ya es un enlace simbólico.";
+"error.chooseDestinationFirst" = "Primero elige una carpeta de destino.";
+"error.destinationExists" = "Ya existe algo en el destino: %@. Muévelo o bórralo antes de continuar.";
+"error.destinationInLibrary" = "Elige una carpeta fuera de ~/Library y que no sea tu carpeta de usuario.";
+"error.destinationInsideSource" = "La carpeta de destino no puede estar dentro de la carpeta que se mueve.";
+"error.destinationUnavailable" = "La carpeta de destino no está disponible: %@. ¿Está conectado el disco?";
+"error.launchAtLogin" = "No se pudo cambiar el inicio automático: %@";
+"error.notASymlink" = "%@ no es un enlace simbólico.";
+"error.quitBeforeRestore" = "Cierra %@ antes de restaurar sus datos.";
+"error.targetMissing" = "No se encuentra el destino del enlace: %@. ¿Está conectado el disco?";
+
+"folder.broken" = "Enlace roto → %@";
+"folder.local" = "En este Mac";
+"folder.localSize" = "En este Mac · %@";
+"folder.remove.help" = "Quitar de la lista (no borra nada)";
+"folder.reveal.help" = "Mostrar en Finder";
+
+"folderKind.applicationSupport" = "Application Support";
+"folderKind.custom" = "Manual";
+"folderKind.home" = "Carpeta de usuario";
+
+"main.footer" = "%1$ld apps · %2$ld pendientes";
+"main.launchAtLogin" = "Abrir al iniciar sesión";
+"main.noMatches" = "No hay aplicaciones que coincidan.";
+"main.onlyWithData" = "Solo apps con datos";
+"main.rescan.help" = "Volver a buscar aplicaciones";
+"main.scanning" = "Buscando aplicaciones…";
+"main.search" = "Buscar aplicaciones";
+
+"menu.open" = "Abrir AutoSymlink…";
+"menu.pending" = "Apps pendientes de enlazar: %ld";
+"menu.quit" = "Salir de AutoSymlink";
+"menu.rescan" = "Volver a buscar aplicaciones";
+
+"message.appRunningPending" = "%@ está abierta. Sus datos se moverán automáticamente cuando la cierres.";
+"message.destinationSet" = "Destino: %@";
+"message.linked" = "%1$@: carpetas movidas y enlazadas: %2$ld";
+"message.newAppPendingNoDestination" = "Elige una carpeta de destino. La app quedó en la lista de pendientes.";
+"message.restored" = "%@ ha vuelto a su ubicación original.";
+
+"notification.action.ignore" = "Ahora no";
+"notification.action.link" = "Mover y enlazar";
+"notification.error.title" = "Problema con %@";
+"notification.linked.body" = "Carpetas movidas a tu destino: %ld";
+"notification.linked.title" = "Datos de %@ enlazados";
+"notification.newApp.body" = "¿Mover sus datos (Application Support y carpeta de usuario) al destino y dejar enlaces simbólicos?";
+"notification.newApp.title" = "Nueva aplicación: %@";
+"notification.waiting.body" = "Sus datos se moverán cuando la abras por primera vez y la cierres.";
+"notification.waiting.title" = "%@ en espera";
+
+"panel.addFolder.prompt" = "Añadir";
+"panel.addFolder.title" = "Añade una carpeta de datos de %@";
+"panel.destination.prompt" = "Usar esta carpeta";
+"panel.destination.title" = "Elige dónde guardar los datos de las aplicaciones";
