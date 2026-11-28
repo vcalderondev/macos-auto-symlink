@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-28
+
 ### Changed
 - New apps are announced when installed, and moving their data is offered only once they have
   data that can be moved (with folder count and size), instead of asking up front.
@@ -38,5 +40,6 @@ All notable changes to this project are documented here. The format is based on
 - Liquid Glass–style app icon with light and dark variants and SVG layers for Icon Composer.
 - `--self-test` and `--scan` developer commands.
 
-[Unreleased]: https://github.com/vcalderondev/macos-auto-symlink/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/vcalderondev/macos-auto-symlink/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/vcalderondev/macos-auto-symlink/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/vcalderondev/macos-auto-symlink/releases/tag/v0.1.0
