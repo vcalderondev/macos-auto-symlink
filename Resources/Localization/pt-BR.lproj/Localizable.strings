@@ -1,7 +1,9 @@
 /* AutoSymlink — pt-BR */
 
 "action.moveAndLink" = "Mover e vincular";
+"action.moveWhenQuit" = "Mover quando eu encerrar";
 "action.openPrivacySettings" = "Abrir Ajustes…";
+"action.quitAndMove" = "Encerrar %@ e mover";
 "action.relaunch" = "Reabrir o AutoSymlink";
 "action.restore" = "Restaurar";
 
@@ -15,6 +17,8 @@
 "app.summary.local" = "Locais: %ld";
 "app.summary.none" = "Nenhuma pasta de dados encontrada";
 "app.summary.protected" = "Protegidas: %ld";
+"app.watching" = "Aguardando dados";
+"app.watching.help" = "Você será avisado quando o app criar dados que possam ser movidos";
 
 "banner.blocked.message" = "Para movê-las, adicione o AutoSymlink em Ajustes do Sistema → Privacidade e Segurança → Acesso Total ao Disco e reabra-o. Alguns dados, como perfis de navegador, podem continuar bloqueados mesmo assim.";
 "banner.blocked.title" = "O macOS está bloqueando algumas pastas";
@@ -22,6 +26,8 @@
 "common.cancel" = "Cancelar";
 
 "confirm.message" = "Pastas a mover: %1$ld. Elas serão movidas para %2$@ e substituídas por links simbólicos. Encerre o app antes de continuar.";
+"confirm.running.message" = "Os dados só podem ser movidos com o app fechado. Encerre-o agora (ele perguntará sobre alterações não salvas) ou mova os dados depois, quando encerrá-lo.";
+"confirm.running.title" = "%@ está aberto";
 "confirm.title" = "Mover os dados de %@?";
 
 "destination.choose" = "Escolher…";
@@ -48,6 +54,7 @@
 "folder.local" = "Neste Mac";
 "folder.localSize" = "Neste Mac · %@";
 "folder.protected" = "Protegido pelo macOS — dados de apps em sandbox não podem ser movidos";
+"folder.quitFirst.help" = "Encerre o %@ para mover esta pasta";
 "folder.remove.help" = "Remover da lista (não apaga nada)";
 "folder.reveal.help" = "Mostrar no Finder";
 
@@ -70,21 +77,28 @@
 "menu.pending" = "Apps aguardando vinculação: %ld";
 "menu.quit" = "Encerrar o AutoSymlink";
 "menu.rescan" = "Buscar aplicativos novamente";
+"menu.watching" = "Apps aguardando dados: %ld";
 
 "message.appRunningPending" = "O %@ está aberto. Os dados serão movidos automaticamente quando você o encerrar.";
 "message.destinationSet" = "Destino: %@";
 "message.linked" = "%1$@: pastas movidas e vinculadas: %2$ld";
 "message.newAppPendingNoDestination" = "Escolha uma pasta de destino. O app foi adicionado à lista de pendentes.";
+"message.quitting" = "Encerrando o %@… Os dados serão movidos assim que ele fechar.";
 "message.restored" = "%@ voltou ao local original.";
 
 "notification.action.ignore" = "Agora não";
 "notification.action.link" = "Mover e vincular";
+"notification.action.moveWhenQuit" = "Quando eu encerrar";
+"notification.action.quitAndMove" = "Encerrar e mover";
+"notification.dataReady.body" = "Pastas: %1$ld · %2$@. Movê-las para o destino e deixar links simbólicos?";
+"notification.dataReady.bodyRunning" = "Pastas: %1$ld · %2$@. O app está aberto: encerre-o agora para movê-las, ou elas serão movidas quando você encerrá-lo.";
+"notification.dataReady.title" = "%@ tem dados que podem ser movidos";
 "notification.error.title" = "Problema com %@";
 "notification.linked.body" = "Pastas movidas para o destino: %ld";
 "notification.linked.title" = "Dados do %@ vinculados";
-"notification.newApp.body" = "Mover os dados (Application Support e pasta de usuário) para o destino e deixar links simbólicos?";
-"notification.newApp.title" = "Novo aplicativo: %@";
-"notification.waiting.body" = "Os dados serão movidos depois que você abrir o app pela primeira vez e encerrá-lo.";
+"notification.newApp.body" = "Você será perguntado se quer mover os dados assim que o app criá-los.";
+"notification.newApp.title" = "Novo aplicativo detectado: %@";
+"notification.waiting.body" = "Os dados serão movidos quando você encerrá-lo.";
 "notification.waiting.title" = "%@ em espera";
 
 "panel.addFolder.prompt" = "Adicionar";

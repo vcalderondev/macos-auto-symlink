@@ -1,7 +1,9 @@
 /* AutoSymlink — fr */
 
 "action.moveAndLink" = "Déplacer et lier";
+"action.moveWhenQuit" = "Déplacer quand je la quitte";
 "action.openPrivacySettings" = "Ouvrir les Réglages…";
+"action.quitAndMove" = "Quitter %@ et déplacer";
 "action.relaunch" = "Rouvrir AutoSymlink";
 "action.restore" = "Restaurer";
 
@@ -15,6 +17,8 @@
 "app.summary.local" = "Locaux : %ld";
 "app.summary.none" = "Aucun dossier de données trouvé";
 "app.summary.protected" = "Protégés : %ld";
+"app.watching" = "En attente de données";
+"app.watching.help" = "Vous serez averti quand elle créera des données déplaçables";
 
 "banner.blocked.message" = "Pour les déplacer, ajoutez AutoSymlink dans Réglages Système → Confidentialité et sécurité → Accès complet au disque, puis rouvrez-le. Certaines données, comme les profils de navigateur, peuvent rester bloquées malgré tout.";
 "banner.blocked.title" = "macOS bloque certains dossiers";
@@ -22,6 +26,8 @@
 "common.cancel" = "Annuler";
 
 "confirm.message" = "Dossiers à déplacer : %1$ld. Ils seront déplacés vers %2$@ et remplacés par des liens symboliques. Quittez l’app avant de continuer.";
+"confirm.running.message" = "Ses données ne peuvent être déplacées que lorsqu’elle est fermée. Quittez-la maintenant (elle demandera pour les modifications non enregistrées) ou déplacez les données plus tard, quand vous la quitterez.";
+"confirm.running.title" = "%@ est ouverte";
 "confirm.title" = "Déplacer les données de %@ ?";
 
 "destination.choose" = "Choisir…";
@@ -48,6 +54,7 @@
 "folder.local" = "Sur ce Mac";
 "folder.localSize" = "Sur ce Mac · %@";
 "folder.protected" = "Protégé par macOS — les données des apps en sandbox ne peuvent pas être déplacées";
+"folder.quitFirst.help" = "Quittez %@ pour déplacer ce dossier";
 "folder.remove.help" = "Retirer de la liste (ne supprime rien)";
 "folder.reveal.help" = "Afficher dans le Finder";
 
@@ -70,21 +77,28 @@
 "menu.pending" = "Apps en attente de liaison : %ld";
 "menu.quit" = "Quitter AutoSymlink";
 "menu.rescan" = "Analyser à nouveau les apps";
+"menu.watching" = "Apps en attente de données : %ld";
 
 "message.appRunningPending" = "%@ est ouverte. Ses données seront déplacées automatiquement quand vous la quitterez.";
 "message.destinationSet" = "Destination : %@";
 "message.linked" = "%1$@ : dossiers déplacés et liés : %2$ld";
 "message.newAppPendingNoDestination" = "Choisissez un dossier de destination. L’app a été ajoutée à la liste d’attente.";
+"message.quitting" = "Fermeture de %@… Ses données seront déplacées dès sa fermeture.";
 "message.restored" = "%@ a retrouvé son emplacement d’origine.";
 
 "notification.action.ignore" = "Plus tard";
 "notification.action.link" = "Déplacer et lier";
+"notification.action.moveWhenQuit" = "Quand je la quitte";
+"notification.action.quitAndMove" = "Quitter et déplacer";
+"notification.dataReady.body" = "Dossiers : %1$ld · %2$@. Les déplacer vers la destination et laisser des liens symboliques ?";
+"notification.dataReady.bodyRunning" = "Dossiers : %1$ld · %2$@. L’app est ouverte : quittez-la maintenant pour les déplacer, ou ils le seront quand vous la quitterez.";
+"notification.dataReady.title" = "%@ a des données déplaçables";
 "notification.error.title" = "Problème avec %@";
 "notification.linked.body" = "Dossiers déplacés vers la destination : %ld";
 "notification.linked.title" = "Données de %@ liées";
-"notification.newApp.body" = "Déplacer ses données (Application Support et dossier personnel) vers la destination et laisser des liens symboliques ?";
-"notification.newApp.title" = "Nouvelle app : %@";
-"notification.waiting.body" = "Ses données seront déplacées après la première ouverture puis fermeture de l’app.";
+"notification.newApp.body" = "On vous proposera de déplacer ses données dès qu’elle en créera.";
+"notification.newApp.title" = "Nouvelle app détectée : %@";
+"notification.waiting.body" = "Ses données seront déplacées quand vous la quitterez.";
 "notification.waiting.title" = "%@ en attente";
 
 "panel.addFolder.prompt" = "Ajouter";

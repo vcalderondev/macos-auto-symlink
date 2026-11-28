@@ -10,8 +10,13 @@ struct MenuView: View {
     var body: some View {
         Button(L("menu.open"), action: openWindow)
         Button(L("menu.rescan")) { store.refresh() }
-        if !store.pendingApps.isEmpty {
+        if !store.pendingApps.isEmpty || !store.watchingApps.isEmpty {
             Divider()
+        }
+        if !store.watchingApps.isEmpty {
+            Text(L("menu.watching", store.watchingApps.count))
+        }
+        if !store.pendingApps.isEmpty {
             Text(L("menu.pending", store.pendingApps.count))
         }
         Divider()
@@ -26,6 +31,7 @@ struct MainView: View {
     private var filteredApps: [InstalledApp] {
         store.apps.filter { app in
             let hasData = !(store.folders[app.id] ?? []).isEmpty || store.pendingApps.contains(app.id)
+                || store.watchingApps.contains(app.id)
             return (!ui.onlyWithData || hasData)
                 && (ui.search.isEmpty || app.name.localizedCaseInsensitiveContains(ui.search))
         }
@@ -163,14 +169,21 @@ struct AppRow: View {
                     Text(summary).font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
+                if store.watchingApps.contains(app.id) {
+                    Label(L("app.watching"), systemImage: "eye").font(.caption).foregroundStyle(.blue)
+                        .help(L("app.watching.help"))
+                    Button(L("common.cancel")) { store.stopWatching(app) }.controlSize(.small)
+                }
                 if store.pendingApps.contains(app.id) {
                     Label(L("app.pending"), systemImage: "clock").font(.caption).foregroundStyle(.orange)
                         .help(L("app.pending.help"))
                     Button(L("common.cancel")) { store.cancelPending(app) }.controlSize(.small)
                 }
-                if localCount > 0 {
-                    Button(L("action.moveAndLink")) { ui.confirming = true }
-                        .disabled(!store.destinationAvailable)
+                if localCount > 0 && !store.pendingApps.contains(app.id) {
+                    Button(L("action.moveAndLink")) {
+                        if app.isRunning { ui.confirmingRunning = true } else { ui.confirming = true }
+                    }
+                    .disabled(!store.destinationAvailable)
                 }
             }
         }
@@ -179,6 +192,13 @@ struct AppRow: View {
             Button(L("common.cancel"), role: .cancel) {}
         } message: {
             Text(L("confirm.message", localCount, "\(store.destinationPath ?? "")/\(app.folderName)"))
+        }
+        .confirmationDialog(L("confirm.running.title", app.name), isPresented: $ui.confirmingRunning) {
+            Button(L("action.quitAndMove", app.name)) { store.quitAndMove(app) }
+            Button(L("action.moveWhenQuit")) { store.moveWhenQuit(app) }
+            Button(L("common.cancel"), role: .cancel) {}
+        } message: {
+            Text(L("confirm.running.message"))
         }
     }
 }
@@ -230,11 +250,14 @@ struct FolderRow: View {
             } else {
                 switch folder.status {
                 case .local:
+                    // Moving a single folder of an open app isn't offered; the app-level button
+                    // can quit the app first.
                     Button(L("action.moveAndLink")) {
                         Task { await store.moveAndLink(app: app, only: [folder]) }
                     }
                     .controlSize(.small)
-                    .disabled(!store.destinationAvailable)
+                    .disabled(!store.destinationAvailable || app.isRunning)
+                    .help(app.isRunning ? L("folder.quitFirst.help", app.name) : "")
                 case .linked(let target):
                     Button { NSWorkspace.shared.selectFile(target, inFileViewerRootedAtPath: "") } label: {
                         Image(systemName: "magnifyingglass")
@@ -314,6 +337,7 @@ final class MainViewState: ObservableObject {
 final class AppRowState: ObservableObject {
     @Published var expanded = false
     @Published var confirming = false
+    @Published var confirmingRunning = false
 }
 
 @MainActor

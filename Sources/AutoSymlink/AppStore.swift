@@ -2,7 +2,10 @@ import AppKit
 import Foundation
 import ServiceManagement
 
-/// Central app state: detected apps, their folders, the destination and pending apps.
+/// Central app state: detected apps, their folders, the destination, and two queues:
+/// - `watchingApps`: newly installed apps with no movable data yet; the user is offered to move
+///   their data as soon as some appears.
+/// - `pendingApps`: apps the user agreed to move while they were running; moved when they quit.
 @MainActor
 final class AppStore: ObservableObject {
     @Published private(set) var apps: [InstalledApp] = []
@@ -10,6 +13,9 @@ final class AppStore: ObservableObject {
     @Published private(set) var busyPaths: Set<String> = []
     @Published private(set) var pendingApps: Set<String> {
         didSet { defaults.set(Array(pendingApps), forKey: Keys.pending) }
+    }
+    @Published private(set) var watchingApps: Set<String> {
+        didSet { defaults.set(Array(watchingApps), forKey: Keys.watching) }
     }
     @Published private(set) var destinationPath: String? {
         didSet { defaults.set(destinationPath, forKey: Keys.destination) }
@@ -28,6 +34,7 @@ final class AppStore: ObservableObject {
     private enum Keys {
         static let destination = "destinationPath"
         static let pending = "pendingApps"
+        static let watching = "watchingApps"
         static let known = "knownApps"
         static let knownInitialized = "knownAppsInitialized"
         static let custom = "customFolders"
@@ -36,6 +43,7 @@ final class AppStore: ObservableObject {
     init() {
         destinationPath = defaults.string(forKey: Keys.destination)
         pendingApps = Set(defaults.stringArray(forKey: Keys.pending) ?? [])
+        watchingApps = Set(defaults.stringArray(forKey: Keys.watching) ?? [])
         knownApps = Set(defaults.stringArray(forKey: Keys.known) ?? [])
         customFolders = (defaults.dictionary(forKey: Keys.custom) as? [String: [String]]) ?? [:]
     }
@@ -104,6 +112,7 @@ final class AppStore: ObservableObject {
             apps = scan.apps
             folders = map
             if detectNew { handleNewApps(scan.apps) }
+            checkWatchedApps()
             // Some .app is still being copied: look again shortly.
             if !scan.incomplete.isEmpty { scheduleRescan(after: 10) }
             processPendingIfPossible()
@@ -137,7 +146,14 @@ final class AppStore: ObservableObject {
         guard !newApps.isEmpty else { return }
         knownApps.formUnion(current)
         defaults.set(Array(knownApps), forKey: Keys.known)
-        for app in newApps { Notifier.notifyNewApp(app) }
+        for app in newApps {
+            if hasMovableData(app) {
+                offerMigration(app) // e.g. a reinstall: data is already there
+            } else {
+                watchingApps.insert(app.id)
+                Notifier.notifyNewApp(app)
+            }
+        }
     }
 
     // MARK: - Actions
@@ -237,38 +253,94 @@ final class AppStore: ObservableObject {
 
     // MARK: - New and pending apps
 
-    /// Handles the "Move & Link" action of a "new app installed" notification.
-    func handleNewAppResponse(appPath: String) {
+    enum MigrationAction { case moveNow, quitAndMove, moveWhenQuit }
+
+    /// Handles the user's answer to a "data can be moved" notification.
+    func handleMigrationResponse(appPath: String, action: MigrationAction) {
         guard destinationPath != nil else {
             pendingApps.insert(appPath)
             message = StatusMessage(text: L("message.newAppPendingNoDestination"), isError: false)
             onRequestWindow?()
             return
         }
-        guard let app = apps.first(where: { $0.id == appPath }) else {
-            pendingApps.insert(appPath)
-            return
+        guard let app = apps.first(where: { $0.id == appPath }) else { return }
+        switch action {
+        case .quitAndMove:
+            quitAndMove(app)
+        case .moveWhenQuit:
+            moveWhenQuit(app)
+        case .moveNow:
+            // The app may have been opened since the notification was shown.
+            if app.isRunning { moveWhenQuit(app) } else { Task { await moveAndLinkAndNotify(app) } }
         }
-        reloadFolders(for: app)
-        let hasLocal = (folders[app.id] ?? []).contains { $0.isMovable }
-        if hasLocal && !app.isRunning {
-            Task { await moveAndLinkAndNotify(app) }
-        } else {
-            pendingApps.insert(app.id)
-            Notifier.notify(
-                title: L("notification.waiting.title", app.name),
-                body: L("notification.waiting.body")
-            )
+    }
+
+    /// Asks the app to quit (like ⌘Q, so it can still ask about unsaved changes) and moves its
+    /// data as soon as it has closed. If the user cancels the quit, the app simply stays pending.
+    func quitAndMove(_ app: InstalledApp) {
+        guard destinationURLOrReport() != nil else { return }
+        pendingApps.insert(app.id)
+        for running in NSWorkspace.shared.runningApplications where app.matches(running) {
+            running.terminate()
+        }
+        message = StatusMessage(text: L("message.quitting", app.name), isError: false)
+    }
+
+    /// Queues the app so its data is moved the next time it quits.
+    func moveWhenQuit(_ app: InstalledApp) {
+        guard destinationURLOrReport() != nil else { return }
+        pendingApps.insert(app.id)
+        message = StatusMessage(text: L("message.appRunningPending", app.name), isError: false)
+        Notifier.notify(title: L("notification.waiting.title", app.name), body: L("notification.waiting.body"))
+    }
+
+    func stopWatching(_ app: InstalledApp) {
+        watchingApps.remove(app.id)
+    }
+
+    private func hasMovableData(_ app: InstalledApp) -> Bool {
+        (folders[app.id] ?? []).contains { $0.isMovable }
+    }
+
+    /// Offers to move a watched app's data once it has some. Each app is offered once; after
+    /// that it can still be moved from the window.
+    func checkWatchedApps() {
+        let installed = Set(apps.map(\.id))
+        if !apps.isEmpty { watchingApps.formIntersection(installed) } // forget uninstalled apps
+        for app in apps where watchingApps.contains(app.id) && hasMovableData(app) {
+            watchingApps.remove(app.id)
+            offerMigration(app)
+        }
+    }
+
+    private func offerMigration(_ app: InstalledApp) {
+        let movable = (folders[app.id] ?? []).filter { $0.isMovable }
+        let paths = movable.map(\.path)
+        Task {
+            let size = await Task.detached(priority: .utility) {
+                paths.reduce(Int64(0)) { $0 + AppScanner.size(of: $1) }
+            }.value
+            Notifier.notifyDataReady(app, folderCount: movable.count, size: size, isRunning: app.isRunning)
         }
     }
 
     /// Called whenever any application quits.
     func appTerminated(_ running: NSRunningApplication) {
-        for app in apps where pendingApps.contains(app.id) && app.matches(running) {
-            // Give the app a moment to finish writing its files.
-            Task {
-                try? await Task.sleep(nanoseconds: 1_500_000_000)
-                await processPending(app)
+        for app in apps where app.matches(running) {
+            if pendingApps.contains(app.id) {
+                // Give the app a moment to finish writing its files.
+                Task {
+                    try? await Task.sleep(nanoseconds: 1_500_000_000)
+                    await processPending(app)
+                }
+            } else if watchingApps.contains(app.id) {
+                // First run just ended: its data (possibly in nested vendor folders that the
+                // directory watchers can't see) should be there now.
+                Task {
+                    try? await Task.sleep(nanoseconds: 1_500_000_000)
+                    reloadFolders(for: app)
+                    checkWatchedApps()
+                }
             }
         }
     }

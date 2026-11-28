@@ -1,7 +1,9 @@
 /* AutoSymlink — de */
 
 "action.moveAndLink" = "Verschieben & verknüpfen";
+"action.moveWhenQuit" = "Beim Beenden verschieben";
 "action.openPrivacySettings" = "Einstellungen öffnen …";
+"action.quitAndMove" = "%@ beenden und verschieben";
 "action.relaunch" = "AutoSymlink neu öffnen";
 "action.restore" = "Wiederherstellen";
 
@@ -15,6 +17,8 @@
 "app.summary.local" = "Lokal: %ld";
 "app.summary.none" = "Keine Datenordner gefunden";
 "app.summary.protected" = "Geschützt: %ld";
+"app.watching" = "Wartet auf Daten";
+"app.watching.help" = "Du wirst benachrichtigt, sobald die App verschiebbare Daten anlegt";
 
 "banner.blocked.message" = "Um sie zu verschieben, füge AutoSymlink unter Systemeinstellungen → Datenschutz & Sicherheit → Festplattenvollzugriff hinzu und öffne die App erneut. Manche Daten, etwa Browserprofile, können trotzdem blockiert bleiben.";
 "banner.blocked.title" = "macOS blockiert einige Ordner";
@@ -22,6 +26,8 @@
 "common.cancel" = "Abbrechen";
 
 "confirm.message" = "Zu verschiebende Ordner: %1$ld. Sie werden nach %2$@ verschoben und durch symbolische Links ersetzt. Beende die App, bevor du fortfährst.";
+"confirm.running.message" = "Die Daten können nur verschoben werden, wenn die App geschlossen ist. Beende sie jetzt (sie fragt nach ungesicherten Änderungen) oder verschiebe die Daten später, wenn du sie beendest.";
+"confirm.running.title" = "%@ ist geöffnet";
 "confirm.title" = "Daten von %@ verschieben?";
 
 "destination.choose" = "Auswählen …";
@@ -48,6 +54,7 @@
 "folder.local" = "Auf diesem Mac";
 "folder.localSize" = "Auf diesem Mac · %@";
 "folder.protected" = "Von macOS geschützt – Daten von Sandbox-Apps können nicht verschoben werden";
+"folder.quitFirst.help" = "Beende %@, um diesen Ordner zu verschieben";
 "folder.remove.help" = "Aus der Liste entfernen (löscht nichts)";
 "folder.reveal.help" = "Im Finder zeigen";
 
@@ -70,21 +77,28 @@
 "menu.pending" = "Apps, die auf Verknüpfung warten: %ld";
 "menu.quit" = "AutoSymlink beenden";
 "menu.rescan" = "Apps erneut durchsuchen";
+"menu.watching" = "Apps, die auf Daten warten: %ld";
 
 "message.appRunningPending" = "%@ ist geöffnet. Die Daten werden automatisch verschoben, sobald du die App beendest.";
 "message.destinationSet" = "Ziel: %@";
 "message.linked" = "%1$@: verschobene und verknüpfte Ordner: %2$ld";
 "message.newAppPendingNoDestination" = "Wähle einen Zielordner. Die App wurde zur Warteliste hinzugefügt.";
+"message.quitting" = "%@ wird beendet … Die Daten werden verschoben, sobald die App geschlossen ist.";
 "message.restored" = "%@ ist wieder am ursprünglichen Ort.";
 
 "notification.action.ignore" = "Nicht jetzt";
 "notification.action.link" = "Verschieben & verknüpfen";
+"notification.action.moveWhenQuit" = "Beim Beenden";
+"notification.action.quitAndMove" = "Beenden & verschieben";
+"notification.dataReady.body" = "Ordner: %1$ld · %2$@. Ans Ziel verschieben und symbolische Links hinterlassen?";
+"notification.dataReady.bodyRunning" = "Ordner: %1$ld · %2$@. Die App ist geöffnet: Beende sie jetzt, um sie zu verschieben, oder sie werden beim Beenden verschoben.";
+"notification.dataReady.title" = "%@ hat Daten, die verschoben werden können";
 "notification.error.title" = "Problem mit %@";
 "notification.linked.body" = "Ordner ans Ziel verschoben: %ld";
 "notification.linked.title" = "Daten von %@ verknüpft";
-"notification.newApp.body" = "Daten (Application Support und Benutzerordner) ans Ziel verschieben und symbolische Links hinterlassen?";
-"notification.newApp.title" = "Neue App: %@";
-"notification.waiting.body" = "Die Daten werden verschoben, nachdem du die App zum ersten Mal geöffnet und beendet hast.";
+"notification.newApp.body" = "Sobald die App Daten anlegt, wirst du gefragt, ob sie verschoben werden sollen.";
+"notification.newApp.title" = "Neue App erkannt: %@";
+"notification.waiting.body" = "Die Daten werden verschoben, wenn du die App beendest.";
 "notification.waiting.title" = "%@ wartet";
 
 "panel.addFolder.prompt" = "Hinzufügen";

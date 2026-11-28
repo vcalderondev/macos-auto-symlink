@@ -1,7 +1,9 @@
 /* AutoSymlink — es */
 
 "action.moveAndLink" = "Mover y enlazar";
+"action.moveWhenQuit" = "Mover cuando la cierre";
 "action.openPrivacySettings" = "Abrir Ajustes…";
+"action.quitAndMove" = "Cerrar %@ y mover";
 "action.relaunch" = "Reabrir AutoSymlink";
 "action.restore" = "Restaurar";
 
@@ -15,6 +17,8 @@
 "app.summary.local" = "Locales: %ld";
 "app.summary.none" = "Sin carpetas de datos detectadas";
 "app.summary.protected" = "Protegidas: %ld";
+"app.watching" = "Esperando datos";
+"app.watching.help" = "Te avisaré cuando cree datos que se puedan mover";
 
 "banner.blocked.message" = "Para moverlas, añade AutoSymlink en Ajustes del Sistema → Privacidad y seguridad → Acceso total al disco y vuelve a abrirla. Algunos datos, como los perfiles de navegador, pueden seguir bloqueados aun así.";
 "banner.blocked.title" = "macOS está bloqueando algunas carpetas";
@@ -22,6 +26,8 @@
 "common.cancel" = "Cancelar";
 
 "confirm.message" = "Carpetas a mover: %1$ld. Se moverán a %2$@ y se sustituirán por enlaces simbólicos. Cierra la app antes de continuar.";
+"confirm.running.message" = "Sus datos solo se pueden mover con la app cerrada. Ciérrala ahora (te preguntará si hay cambios sin guardar) o mueve los datos más tarde, cuando la cierres.";
+"confirm.running.title" = "%@ está abierta";
 "confirm.title" = "¿Mover los datos de %@?";
 
 "destination.choose" = "Elegir…";
@@ -48,6 +54,7 @@
 "folder.local" = "En este Mac";
 "folder.localSize" = "En este Mac · %@";
 "folder.protected" = "Protegido por macOS: los datos de apps con sandbox no se pueden mover";
+"folder.quitFirst.help" = "Cierra %@ para mover esta carpeta";
 "folder.remove.help" = "Quitar de la lista (no borra nada)";
 "folder.reveal.help" = "Mostrar en Finder";
 
@@ -70,21 +77,28 @@
 "menu.pending" = "Apps pendientes de enlazar: %ld";
 "menu.quit" = "Salir de AutoSymlink";
 "menu.rescan" = "Volver a buscar aplicaciones";
+"menu.watching" = "Apps esperando datos: %ld";
 
 "message.appRunningPending" = "%@ está abierta. Sus datos se moverán automáticamente cuando la cierres.";
 "message.destinationSet" = "Destino: %@";
 "message.linked" = "%1$@: carpetas movidas y enlazadas: %2$ld";
 "message.newAppPendingNoDestination" = "Elige una carpeta de destino. La app quedó en la lista de pendientes.";
+"message.quitting" = "Cerrando %@… Sus datos se moverán en cuanto se cierre.";
 "message.restored" = "%@ ha vuelto a su ubicación original.";
 
 "notification.action.ignore" = "Ahora no";
 "notification.action.link" = "Mover y enlazar";
+"notification.action.moveWhenQuit" = "Cuando la cierre";
+"notification.action.quitAndMove" = "Cerrar y mover";
+"notification.dataReady.body" = "Carpetas: %1$ld · %2$@. ¿Moverlas al destino y dejar enlaces simbólicos?";
+"notification.dataReady.bodyRunning" = "Carpetas: %1$ld · %2$@. La app está abierta: ciérrala ahora para moverlas, o se moverán cuando la cierres.";
+"notification.dataReady.title" = "%@ tiene datos que se pueden mover";
 "notification.error.title" = "Problema con %@";
 "notification.linked.body" = "Carpetas movidas a tu destino: %ld";
 "notification.linked.title" = "Datos de %@ enlazados";
-"notification.newApp.body" = "¿Mover sus datos (Application Support y carpeta de usuario) al destino y dejar enlaces simbólicos?";
-"notification.newApp.title" = "Nueva aplicación: %@";
-"notification.waiting.body" = "Sus datos se moverán cuando la abras por primera vez y la cierres.";
+"notification.newApp.body" = "Te preguntaré si quieres mover sus datos en cuanto los cree.";
+"notification.newApp.title" = "Nueva aplicación detectada: %@";
+"notification.waiting.body" = "Sus datos se moverán cuando la cierres.";
 "notification.waiting.title" = "%@ en espera";
 
 "panel.addFolder.prompt" = "Añadir";

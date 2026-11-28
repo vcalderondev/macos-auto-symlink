@@ -22,6 +22,7 @@ struct AutoSymlinkApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, UNUserNotificationCenterDelegate {
     let store = AppStore()
     private var watcher: DirectoryWatcher?
+    private var dataWatcher: DirectoryWatcher?
     private var window: NSWindow?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -37,6 +38,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, UNUs
         ) { [weak self] note in
             guard let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication else { return }
             Task { @MainActor in self?.store.appTerminated(app) }
+        }
+        // While some new app is waiting for data, watch where data usually appears.
+        dataWatcher = DirectoryWatcher(
+            paths: [AppScanner.applicationSupport, AppScanner.caches, AppScanner.home].map(\.path)
+        ) { [weak self] in
+            Task { @MainActor in
+                guard let self, !self.store.watchingApps.isEmpty else { return }
+                self.store.scheduleRescan(after: 3)
+            }
         }
         // Coming back (e.g. from System Settings after granting Full Disk Access): refresh statuses.
         NotificationCenter.default.addObserver(
@@ -98,7 +108,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, UNUs
         Task { @MainActor in
             switch action {
             case Notifier.linkAction:
-                if let appPath { self.store.handleNewAppResponse(appPath: appPath) }
+                if let appPath { self.store.handleMigrationResponse(appPath: appPath, action: .moveNow) }
+            case Notifier.quitAndMoveAction:
+                if let appPath { self.store.handleMigrationResponse(appPath: appPath, action: .quitAndMove) }
+            case Notifier.moveWhenQuitAction:
+                if let appPath { self.store.handleMigrationResponse(appPath: appPath, action: .moveWhenQuit) }
             case Notifier.ignoreAction, UNNotificationDismissActionIdentifier:
                 break
             default:

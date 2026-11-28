@@ -6,7 +6,13 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Changed
+- New apps are announced when installed, and moving their data is offered only once they have
+  data that can be moved (with folder count and size), instead of asking up front.
+
 ### Added
+- Option to quit an open app and move its data right away, from the window or the notification,
+  besides moving it when the app quits.
 - Detect data in vendor folders (e.g. `Application Support/Google/Chrome`, `Riot Games/Riot Client`).
 - Detect `~/Library/Caches` folders.
 - Show sandbox containers and app-group containers (e.g. WhatsApp) as protected, read-only entries.

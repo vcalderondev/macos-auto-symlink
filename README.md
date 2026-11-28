@@ -35,9 +35,12 @@ keeps working as if nothing changed.
     reference but **never moved**: the App Sandbox checks the resolved path, so a sandboxed app
     whose container is a symlink to another drive can't read its own data
 - **Move & Link** in one click; **Restore** puts everything back.
-- **New app notifications** — when you install an app, AutoSymlink asks whether to move its data.
-  Freshly installed apps have no data yet, so they wait in a *pending* list and are linked
-  automatically after their first launch, once you quit them.
+- **New app notifications** — when you install an app, AutoSymlink tells you it was detected and
+  waits. As soon as the app creates data that can be moved, you get an offer with the number of
+  folders and their size: **Move & Link** or **Not Now**.
+- **Open apps** — data can only be moved while its app is closed. If the app is open, AutoSymlink
+  offers to **quit it and move the data now** (the app still asks about unsaved changes) or to
+  **move it when you quit it**.
 - **Safe by design**
   - never touches an app while it is running;
   - across drives it copies first, sets the original aside, creates the link and only then deletes

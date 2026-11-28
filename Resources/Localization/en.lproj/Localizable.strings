@@ -1,7 +1,9 @@
 /* AutoSymlink — en */
 
 "action.moveAndLink" = "Move & Link";
+"action.moveWhenQuit" = "Move When I Quit It";
 "action.openPrivacySettings" = "Open Settings…";
+"action.quitAndMove" = "Quit %@ and Move";
 "action.relaunch" = "Reopen AutoSymlink";
 "action.restore" = "Restore";
 
@@ -15,6 +17,8 @@
 "app.summary.local" = "Local: %ld";
 "app.summary.none" = "No data folders found";
 "app.summary.protected" = "Protected: %ld";
+"app.watching" = "Waiting for data";
+"app.watching.help" = "You’ll be notified when it creates data that can be moved";
 
 "banner.blocked.message" = "To move them, add AutoSymlink in System Settings → Privacy & Security → Full Disk Access, then reopen it. Some app data, such as browser profiles, may stay blocked even then.";
 "banner.blocked.title" = "macOS is blocking some folders";
@@ -22,6 +26,8 @@
 "common.cancel" = "Cancel";
 
 "confirm.message" = "Folders to move: %1$ld. They will be moved to %2$@ and replaced with symbolic links. Quit the app before continuing.";
+"confirm.running.message" = "Its data can only be moved while it’s closed. Quit it now — it will ask about any unsaved changes — or move the data later, when you quit it.";
+"confirm.running.title" = "%@ is open";
 "confirm.title" = "Move the data of %@?";
 
 "destination.choose" = "Choose…";
@@ -48,6 +54,7 @@
 "folder.local" = "On this Mac";
 "folder.localSize" = "On this Mac · %@";
 "folder.protected" = "Protected by macOS — sandboxed app data can’t be moved";
+"folder.quitFirst.help" = "Quit %@ to move this folder";
 "folder.remove.help" = "Remove from the list (deletes nothing)";
 "folder.reveal.help" = "Show in Finder";
 
@@ -70,21 +77,28 @@
 "menu.pending" = "Apps waiting to be linked: %ld";
 "menu.quit" = "Quit AutoSymlink";
 "menu.rescan" = "Rescan Applications";
+"menu.watching" = "Apps waiting for data: %ld";
 
 "message.appRunningPending" = "%@ is open. Its data will be moved automatically when you quit it.";
 "message.destinationSet" = "Destination: %@";
 "message.linked" = "%1$@: folders moved and linked: %2$ld";
 "message.newAppPendingNoDestination" = "Choose a destination folder. The app was added to the pending list.";
+"message.quitting" = "Quitting %@… Its data will be moved as soon as it closes.";
 "message.restored" = "%@ is back in its original location.";
 
 "notification.action.ignore" = "Not Now";
 "notification.action.link" = "Move & Link";
+"notification.action.moveWhenQuit" = "When I Quit It";
+"notification.action.quitAndMove" = "Quit & Move";
+"notification.dataReady.body" = "Folders: %1$ld · %2$@. Move them to your destination and leave symbolic links?";
+"notification.dataReady.bodyRunning" = "Folders: %1$ld · %2$@. The app is open: quit it now to move them, or they’ll be moved when you quit it.";
+"notification.dataReady.title" = "%@ has data that can be moved";
 "notification.error.title" = "Problem with %@";
 "notification.linked.body" = "Folders moved to your destination: %ld";
 "notification.linked.title" = "%@ data linked";
-"notification.newApp.body" = "Move its data (Application Support and home folder) to your destination and leave symbolic links?";
-"notification.newApp.title" = "New app: %@";
-"notification.waiting.body" = "Its data will be moved after you open it for the first time and quit it.";
+"notification.newApp.body" = "You’ll be asked to move its data as soon as it creates some.";
+"notification.newApp.title" = "New app detected: %@";
+"notification.waiting.body" = "Its data will be moved when you quit it.";
 "notification.waiting.title" = "%@ is waiting";
 
 "panel.addFolder.prompt" = "Add";
