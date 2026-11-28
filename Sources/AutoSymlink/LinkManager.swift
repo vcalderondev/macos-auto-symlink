@@ -7,6 +7,8 @@ enum LinkError: LocalizedError {
     case destinationInsideSource
     case notASymlink(String)
     case targetMissing(String)
+    case protectedFolder(String)
+    case accessBlocked(String)
 
     var errorDescription: String? {
         switch self {
@@ -16,6 +18,8 @@ enum LinkError: LocalizedError {
         case .destinationInsideSource: return L("error.destinationInsideSource")
         case .notASymlink(let p): return L("error.notASymlink", p)
         case .targetMissing(let p): return L("error.targetMissing", p)
+        case .protectedFolder(let p): return L("error.protectedFolder", p)
+        case .accessBlocked(let p): return L("error.accessBlocked", p)
         }
     }
 }
@@ -24,17 +28,19 @@ enum LinkError: LocalizedError {
 enum LinkManager {
     private static var fm: FileManager { FileManager.default }
 
-    /// `<destination>/<App>/<Application Support|Home|Other>/<folder>`
+    /// `<destination>/<App>/<Application Support|Caches|Home|Other>/<path relative to that root>`
     static func destinationURL(for folder: DataFolder, appFolderName: String, root: URL) -> URL {
         root.appendingPathComponent(appFolderName, isDirectory: true)
             .appendingPathComponent(folder.kind.subfolder, isDirectory: true)
-            .appendingPathComponent(folder.name)
+            .appendingPathComponent(folder.destinationRelativePath)
     }
 
     /// Moves the folder to the destination and leaves a symlink at the original location.
     /// If any step fails, everything is put back as it was.
     @discardableResult
     static func moveAndLink(folder: DataFolder, appFolderName: String, root: URL) throws -> URL {
+        if folder.kind.isProtected { throw LinkError.protectedFolder(folder.displayPath) }
+        if AppScanner.isAccessBlocked(folder.path) { throw LinkError.accessBlocked(folder.displayPath) }
         let src = URL(fileURLWithPath: folder.path)
         let attrs = try fm.attributesOfItem(atPath: src.path)
         if attrs[.type] as? FileAttributeType == .typeSymbolicLink { throw LinkError.alreadySymlink(folder.displayPath) }
@@ -50,7 +56,18 @@ enum LinkManager {
         let dest = destinationURL(for: folder, appFolderName: appFolderName, root: root)
         if (try? fm.attributesOfItem(atPath: dest.path)) != nil { throw LinkError.destinationExists(dest.path) }
         try fm.createDirectory(at: dest.deletingLastPathComponent(), withIntermediateDirectories: true)
+        do {
+            try transfer(from: src, to: dest)
+        } catch {
+            // Don't leave empty folders behind after a failure.
+            removeEmptyParents(of: dest, upTo: root)
+            throw error
+        }
+        return dest
+    }
 
+    /// Moves `src` to `dest` and leaves a symlink at `src`, rolling back on failure.
+    private static func transfer(from src: URL, to dest: URL) throws {
         if sameVolume(src.deletingLastPathComponent(), dest.deletingLastPathComponent()) {
             try fm.moveItem(at: src, to: dest)
             do {
@@ -85,11 +102,11 @@ enum LinkManager {
             }
             try? fm.removeItem(at: backup)
         }
-        return dest
     }
 
     /// Removes the symlink and moves the data back to its original location.
-    static func restore(linkPath: String) throws {
+    /// `destinationRoot` bounds the cleanup of now-empty folders in the destination.
+    static func restore(linkPath: String, destinationRoot: URL? = nil) throws {
         let link = URL(fileURLWithPath: linkPath)
         let attrs = try fm.attributesOfItem(atPath: linkPath)
         guard attrs[.type] as? FileAttributeType == .typeSymbolicLink else { throw LinkError.notASymlink(linkPath) }
@@ -116,10 +133,23 @@ enum LinkManager {
             }
             try? fm.removeItem(at: target)
         }
-        // Clean up <destination>/<App>/<kind>/ and <destination>/<App>/ if they are now empty.
-        var parent = target.deletingLastPathComponent()
-        for _ in 0..<2 {
-            guard removeIfEmpty(parent) else { break }
+        if let destinationRoot {
+            removeEmptyParents(of: target, upTo: destinationRoot)
+        } else {
+            // Unknown root (e.g. the destination changed since linking): only the app's own levels.
+            var parent = target.deletingLastPathComponent()
+            for _ in 0..<2 {
+                guard removeIfEmpty(parent) else { break }
+                parent = parent.deletingLastPathComponent()
+            }
+        }
+    }
+
+    /// Removes empty folders above `url`, walking up but never removing `root` itself.
+    static func removeEmptyParents(of url: URL, upTo root: URL) {
+        let rootPath = root.standardizedFileURL.path
+        var parent = url.deletingLastPathComponent().standardizedFileURL
+        while parent.path.hasPrefix(rootPath + "/"), removeIfEmpty(parent) {
             parent = parent.deletingLastPathComponent()
         }
     }

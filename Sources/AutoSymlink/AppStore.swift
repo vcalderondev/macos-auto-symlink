@@ -42,6 +42,10 @@ final class AppStore: ObservableObject {
 
     // MARK: - Destination
 
+    var hasBlockedFolders: Bool {
+        folders.values.contains { $0.contains { $0.status.isBlocked } }
+    }
+
     var destinationAvailable: Bool {
         guard let destinationPath else { return false }
         var isDir: ObjCBool = false
@@ -149,7 +153,7 @@ final class AppStore: ObservableObject {
             message = StatusMessage(text: L("message.appRunningPending", app.name), isError: false)
             return result
         }
-        let targets = (only ?? folders[app.id] ?? []).filter { $0.status.isLocal }
+        let targets = (only ?? folders[app.id] ?? []).filter { $0.isMovable }
         let appFolder = app.folderName
         for folder in targets {
             busyPaths.insert(folder.path)
@@ -181,9 +185,10 @@ final class AppStore: ObservableObject {
             return
         }
         busyPaths.insert(folder.path)
+        let root = destinationPath.map { URL(fileURLWithPath: $0) }
         do {
             try await Task.detached(priority: .userInitiated) {
-                try LinkManager.restore(linkPath: folder.path)
+                try LinkManager.restore(linkPath: folder.path, destinationRoot: root)
             }.value
             message = StatusMessage(text: L("message.restored", folder.displayPath), isError: false)
         } catch {
@@ -245,7 +250,7 @@ final class AppStore: ObservableObject {
             return
         }
         reloadFolders(for: app)
-        let hasLocal = (folders[app.id] ?? []).contains { $0.status.isLocal }
+        let hasLocal = (folders[app.id] ?? []).contains { $0.isMovable }
         if hasLocal && !app.isRunning {
             Task { await moveAndLinkAndNotify(app) }
         } else {
@@ -280,7 +285,7 @@ final class AppStore: ObservableObject {
     private func processPending(_ app: InstalledApp) async {
         guard pendingApps.contains(app.id), !app.isRunning, destinationAvailable else { return }
         reloadFolders(for: app)
-        guard (folders[app.id] ?? []).contains(where: { $0.status.isLocal }) else { return }
+        guard (folders[app.id] ?? []).contains(where: { $0.isMovable }) else { return }
         await moveAndLinkAndNotify(app)
     }
 

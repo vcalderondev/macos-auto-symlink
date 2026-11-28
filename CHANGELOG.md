@@ -6,6 +6,20 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Added
+- Detect data in vendor folders (e.g. `Application Support/Google/Chrome`, `Riot Games/Riot Client`).
+- Detect `~/Library/Caches` folders.
+- Show sandbox containers and app-group containers (e.g. WhatsApp) as protected, read-only entries.
+- Detect folders blocked by macOS privacy protection (e.g. Chrome's profile), with buttons to open
+  the Full Disk Access settings and reopen the app; statuses refresh when the app becomes active.
+
+### Fixed
+- Invisible formatting characters in app names (such as WhatsApp's left-to-right mark) no longer
+  leak into destination folder names.
+- A failed move no longer leaves empty folders in the destination.
+- Folders with the same name at different depths (e.g. `Riot Client` and `Riot Games/Riot Client`)
+  no longer collide in the destination: the destination now mirrors the path relative to its root.
+
 ## [0.1.0] - 2026-11-27
 
 ### Added

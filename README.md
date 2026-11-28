@@ -26,9 +26,14 @@ keeps working as if nothing changed.
 ## Features
 
 - **Detects app data** for everything in `/Applications` and `~/Applications`:
-  - `~/Library/Application Support/<app name or bundle ID>`
+  - `~/Library/Application Support/<app name or bundle ID>`, including vendor folders such as
+    `Application Support/Google/Chrome`
+  - `~/Library/Caches/<app name or bundle ID>` (and vendor folders)
   - the app's dot-folder in your home (`~/.<name>`)
   - any extra folder you add by hand
+  - sandbox containers (`~/Library/Containers`, `~/Library/Group Containers`) are shown for
+    reference but **never moved**: the App Sandbox checks the resolved path, so a sandboxed app
+    whose container is a symlink to another drive can't read its own data
 - **Move & Link** in one click; **Restore** puts everything back.
 - **New app notifications** — when you install an app, AutoSymlink asks whether to move its data.
   Freshly installed apps have no data yet, so they wait in a *pending* list and are linked
@@ -46,10 +51,14 @@ Data is organised in the destination as:
 ```
 <destination>/
 └── <App name>/
-    ├── Application Support/<folder>
+    ├── Application Support/<path inside Application Support>
+    ├── Caches/<path inside Caches>
     ├── Home/<.folder>
-    └── Other/<folder>
+    └── Other/<path relative to your home folder>
 ```
+
+The full path is mirrored, so folders with the same name at different depths never collide —
+for example `Application Support/Riot Client` and `Application Support/Riot Games/Riot Client`.
 
 ## Installation
 
@@ -83,6 +92,17 @@ cd macos-auto-symlink
 4. Allow notifications to be asked about newly installed apps. For the action buttons to always be
    visible, set AutoSymlink's notification style to **Alerts** in
    *System Settings → Notifications*.
+
+### Folders blocked by macOS
+
+Some apps' data is protected by macOS privacy controls (for example Chrome's profile in
+`Application Support/Google/Chrome`). AutoSymlink shows these as **Blocked** with a button to open
+*System Settings → Privacy & Security → Full Disk Access*. After adding AutoSymlink there, use
+**Reopen AutoSymlink** — the permission only applies after a relaunch. macOS may keep some data
+(such as browser profiles) blocked even with Full Disk Access; that data stays where it is.
+
+Because builds are ad-hoc signed, macOS ties the permission to each specific build: after updating
+AutoSymlink, remove it from the Full Disk Access list and add it again.
 
 The app follows your system language. To pick a different one, use
 *System Settings → General → Language & Region → Applications*.

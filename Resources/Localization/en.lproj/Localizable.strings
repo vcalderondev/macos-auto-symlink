@@ -1,16 +1,23 @@
 /* AutoSymlink — en */
 
 "action.moveAndLink" = "Move & Link";
+"action.openPrivacySettings" = "Open Settings…";
+"action.relaunch" = "Reopen AutoSymlink";
 "action.restore" = "Restore";
 
 "app.addFolder" = "Add Folder…";
 "app.noFolders" = "No folders found. Open the app once or add a folder manually.";
 "app.pending" = "Pending";
 "app.pending.help" = "Will be linked when you quit the app";
+"app.summary.blocked" = "Blocked: %ld";
 "app.summary.broken" = "Broken: %ld";
 "app.summary.linked" = "Linked: %ld";
 "app.summary.local" = "Local: %ld";
 "app.summary.none" = "No data folders found";
+"app.summary.protected" = "Protected: %ld";
+
+"banner.blocked.message" = "To move them, add AutoSymlink in System Settings → Privacy & Security → Full Disk Access, then reopen it. Some app data, such as browser profiles, may stay blocked even then.";
+"banner.blocked.title" = "macOS is blocking some folders";
 
 "common.cancel" = "Cancel";
 
@@ -23,6 +30,7 @@
 "destination.title" = "Destination folder";
 "destination.unavailable" = "Not available — is the drive connected?";
 
+"error.accessBlocked" = "macOS blocks access to %@. Add AutoSymlink to Full Disk Access in System Settings → Privacy & Security, reopen it and try again.";
 "error.alreadySymlink" = "%@ is already a symbolic link.";
 "error.chooseDestinationFirst" = "Choose a destination folder first.";
 "error.destinationExists" = "Something already exists at the destination: %@. Move or delete it before continuing.";
@@ -31,17 +39,23 @@
 "error.destinationUnavailable" = "The destination folder is not available: %@. Is the drive connected?";
 "error.launchAtLogin" = "Couldn’t change the login item: %@";
 "error.notASymlink" = "%@ is not a symbolic link.";
+"error.protectedFolder" = "%@ belongs to a sandboxed app and can’t be moved.";
 "error.quitBeforeRestore" = "Quit %@ before restoring its data.";
 "error.targetMissing" = "The link’s target can’t be found: %@. Is the drive connected?";
 
+"folder.blocked" = "Blocked by macOS privacy — needs Full Disk Access";
 "folder.broken" = "Broken link → %@";
 "folder.local" = "On this Mac";
 "folder.localSize" = "On this Mac · %@";
+"folder.protected" = "Protected by macOS — sandboxed app data can’t be moved";
 "folder.remove.help" = "Remove from the list (deletes nothing)";
 "folder.reveal.help" = "Show in Finder";
 
 "folderKind.applicationSupport" = "Application Support";
+"folderKind.caches" = "Caches";
+"folderKind.container" = "Sandbox container";
 "folderKind.custom" = "Manual";
+"folderKind.groupContainer" = "Group container";
 "folderKind.home" = "Home folder";
 
 "main.footer" = "%1$ld apps · %2$ld pending";

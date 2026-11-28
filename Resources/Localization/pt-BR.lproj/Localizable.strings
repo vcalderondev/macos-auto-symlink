@@ -1,16 +1,23 @@
 /* AutoSymlink — pt-BR */
 
 "action.moveAndLink" = "Mover e vincular";
+"action.openPrivacySettings" = "Abrir Ajustes…";
+"action.relaunch" = "Reabrir o AutoSymlink";
 "action.restore" = "Restaurar";
 
 "app.addFolder" = "Adicionar pasta…";
 "app.noFolders" = "Nenhuma pasta encontrada. Abra o app uma vez ou adicione uma pasta manualmente.";
 "app.pending" = "Pendente";
 "app.pending.help" = "Será vinculado quando você encerrar o app";
+"app.summary.blocked" = "Bloqueadas: %ld";
 "app.summary.broken" = "Quebrados: %ld";
 "app.summary.linked" = "Vinculadas: %ld";
 "app.summary.local" = "Locais: %ld";
 "app.summary.none" = "Nenhuma pasta de dados encontrada";
+"app.summary.protected" = "Protegidas: %ld";
+
+"banner.blocked.message" = "Para movê-las, adicione o AutoSymlink em Ajustes do Sistema → Privacidade e Segurança → Acesso Total ao Disco e reabra-o. Alguns dados, como perfis de navegador, podem continuar bloqueados mesmo assim.";
+"banner.blocked.title" = "O macOS está bloqueando algumas pastas";
 
 "common.cancel" = "Cancelar";
 
@@ -23,6 +30,7 @@
 "destination.title" = "Pasta de destino";
 "destination.unavailable" = "Indisponível — o disco está conectado?";
 
+"error.accessBlocked" = "O macOS bloqueia o acesso a %@. Adicione o AutoSymlink ao Acesso Total ao Disco em Ajustes do Sistema → Privacidade e Segurança, reabra-o e tente novamente.";
 "error.alreadySymlink" = "%@ já é um link simbólico.";
 "error.chooseDestinationFirst" = "Escolha primeiro uma pasta de destino.";
 "error.destinationExists" = "Já existe algo no destino: %@. Mova ou apague antes de continuar.";
@@ -31,17 +39,23 @@
 "error.destinationUnavailable" = "A pasta de destino não está disponível: %@. O disco está conectado?";
 "error.launchAtLogin" = "Não foi possível alterar o item de início: %@";
 "error.notASymlink" = "%@ não é um link simbólico.";
+"error.protectedFolder" = "%@ pertence a um app em sandbox e não pode ser movido.";
 "error.quitBeforeRestore" = "Encerre o %@ antes de restaurar os dados.";
 "error.targetMissing" = "O destino do link não foi encontrado: %@. O disco está conectado?";
 
+"folder.blocked" = "Bloqueada pela privacidade do macOS — requer Acesso Total ao Disco";
 "folder.broken" = "Link quebrado → %@";
 "folder.local" = "Neste Mac";
 "folder.localSize" = "Neste Mac · %@";
+"folder.protected" = "Protegido pelo macOS — dados de apps em sandbox não podem ser movidos";
 "folder.remove.help" = "Remover da lista (não apaga nada)";
 "folder.reveal.help" = "Mostrar no Finder";
 
 "folderKind.applicationSupport" = "Application Support";
+"folderKind.caches" = "Caches";
+"folderKind.container" = "Contêiner (sandbox)";
 "folderKind.custom" = "Manual";
+"folderKind.groupContainer" = "Contêiner de grupo";
 "folderKind.home" = "Pasta de usuário";
 
 "main.footer" = "%1$ld apps · %2$ld pendentes";

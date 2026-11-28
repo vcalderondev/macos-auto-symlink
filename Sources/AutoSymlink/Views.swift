@@ -34,6 +34,9 @@ struct MainView: View {
     var body: some View {
         VStack(spacing: 0) {
             DestinationBar(store: store).padding(12)
+            if store.hasBlockedFolders {
+                PrivacyBanner()
+            }
             Divider()
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
@@ -119,16 +122,20 @@ struct AppRow: View {
     @StateObject private var ui = AppRowState()
 
     private var folders: [DataFolder] { store.folders[app.id] ?? [] }
-    private var localCount: Int { folders.filter { $0.status.isLocal }.count }
+    private var localCount: Int { folders.filter { $0.isMovable }.count }
     private var linkedCount: Int { folders.filter { $0.status.isLinked }.count }
+    private var protectedCount: Int { folders.filter { $0.kind.isProtected }.count }
+    private var blockedCount: Int { folders.filter { $0.status.isBlocked }.count }
+    private var brokenCount: Int { folders.filter { $0.status.isBroken }.count }
 
     private var summary: String {
         if folders.isEmpty { return L("app.summary.none") }
         var parts: [String] = []
         if linkedCount > 0 { parts.append(L("app.summary.linked", linkedCount)) }
         if localCount > 0 { parts.append(L("app.summary.local", localCount)) }
-        let broken = folders.count - linkedCount - localCount
-        if broken > 0 { parts.append(L("app.summary.broken", broken)) }
+        if blockedCount > 0 { parts.append(L("app.summary.blocked", blockedCount)) }
+        if protectedCount > 0 { parts.append(L("app.summary.protected", protectedCount)) }
+        if brokenCount > 0 { parts.append(L("app.summary.broken", brokenCount)) }
         return parts.joined(separator: " · ")
     }
 
@@ -194,23 +201,31 @@ struct FolderRow: View {
                         .background(Color.secondary.opacity(0.15), in: Capsule())
                 }
                 Group {
-                    switch folder.status {
-                    case .local:
-                        if let size = ui.size {
-                            Text(L("folder.localSize", ByteCountFormatter.string(fromByteCount: size, countStyle: .file)))
-                        } else {
-                            Text(L("folder.local"))
+                    if folder.kind.isProtected {
+                        Text(L("folder.protected"))
+                    } else {
+                        switch folder.status {
+                        case .local:
+                            if let size = ui.size {
+                                Text(L("folder.localSize", ByteCountFormatter.string(fromByteCount: size, countStyle: .file)))
+                            } else {
+                                Text(L("folder.local"))
+                            }
+                        case .linked(let target):
+                            Text("→ \((target as NSString).abbreviatingWithTildeInPath)")
+                        case .broken(let target):
+                            Text(L("folder.broken", target)).foregroundStyle(.red)
+                        case .blocked:
+                            Text(L("folder.blocked")).foregroundStyle(.orange)
                         }
-                    case .linked(let target):
-                        Text("→ \((target as NSString).abbreviatingWithTildeInPath)")
-                    case .broken(let target):
-                        Text(L("folder.broken", target)).foregroundStyle(.red)
                     }
                 }
                 .font(.caption).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
             }
             Spacer()
-            if store.busyPaths.contains(folder.path) {
+            if folder.kind.isProtected {
+                // Read-only: shown for information, never moved.
+            } else if store.busyPaths.contains(folder.path) {
                 ProgressView().controlSize(.small)
             } else {
                 switch folder.status {
@@ -229,6 +244,9 @@ struct FolderRow: View {
                         .controlSize(.small)
                 case .broken:
                     EmptyView()
+                case .blocked:
+                    Button(L("action.openPrivacySettings")) { Privacy.openFullDiskAccessSettings() }
+                        .controlSize(.small)
                 }
             }
             if folder.kind == .custom {
@@ -237,26 +255,52 @@ struct FolderRow: View {
             }
         }
         .task(id: folder.status) {
-            guard folder.status.isLocal else { ui.size = nil; return }
+            guard folder.isMovable else { ui.size = nil; return }
             let path = folder.path
             ui.size = await Task.detached(priority: .utility) { AppScanner.size(of: path) }.value
         }
     }
 
     private var icon: String {
+        if folder.kind.isProtected { return "lock.fill" }
         switch folder.status {
         case .local: return "folder.fill"
         case .linked: return "link"
         case .broken: return "exclamationmark.triangle.fill"
+        case .blocked: return "hand.raised.fill"
         }
     }
 
     private var color: Color {
+        if folder.kind.isProtected { return .secondary }
         switch folder.status {
         case .local: return .blue
         case .linked: return .green
         case .broken: return .red
+        case .blocked: return .orange
         }
+    }
+}
+
+/// Explains why some folders are blocked and how to unblock them.
+struct PrivacyBanner: View {
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "hand.raised.fill").foregroundStyle(.orange).font(.title3)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(L("banner.blocked.title")).fontWeight(.semibold)
+                Text(L("banner.blocked.message")).font(.callout).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack {
+                    Button(L("action.openPrivacySettings")) { Privacy.openFullDiskAccessSettings() }
+                    Button(L("action.relaunch")) { Privacy.relaunch() }
+                }
+                .padding(.top, 2)
+            }
+            Spacer()
+        }
+        .padding(12)
+        .background(Color.orange.opacity(0.1))
     }
 }
 

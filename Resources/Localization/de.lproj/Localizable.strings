@@ -1,16 +1,23 @@
 /* AutoSymlink — de */
 
 "action.moveAndLink" = "Verschieben & verknüpfen";
+"action.openPrivacySettings" = "Einstellungen öffnen …";
+"action.relaunch" = "AutoSymlink neu öffnen";
 "action.restore" = "Wiederherstellen";
 
 "app.addFolder" = "Ordner hinzufügen …";
 "app.noFolders" = "Keine Ordner gefunden. Öffne die App einmal oder füge einen Ordner manuell hinzu.";
 "app.pending" = "Ausstehend";
 "app.pending.help" = "Wird verknüpft, sobald du die App beendest";
+"app.summary.blocked" = "Blockiert: %ld";
 "app.summary.broken" = "Defekt: %ld";
 "app.summary.linked" = "Verknüpft: %ld";
 "app.summary.local" = "Lokal: %ld";
 "app.summary.none" = "Keine Datenordner gefunden";
+"app.summary.protected" = "Geschützt: %ld";
+
+"banner.blocked.message" = "Um sie zu verschieben, füge AutoSymlink unter Systemeinstellungen → Datenschutz & Sicherheit → Festplattenvollzugriff hinzu und öffne die App erneut. Manche Daten, etwa Browserprofile, können trotzdem blockiert bleiben.";
+"banner.blocked.title" = "macOS blockiert einige Ordner";
 
 "common.cancel" = "Abbrechen";
 
@@ -23,6 +30,7 @@
 "destination.title" = "Zielordner";
 "destination.unavailable" = "Nicht verfügbar – ist das Laufwerk angeschlossen?";
 
+"error.accessBlocked" = "macOS blockiert den Zugriff auf %@. Füge AutoSymlink unter Systemeinstellungen → Datenschutz & Sicherheit zum Festplattenvollzugriff hinzu, öffne die App erneut und versuche es noch einmal.";
 "error.alreadySymlink" = "%@ ist bereits ein symbolischer Link.";
 "error.chooseDestinationFirst" = "Wähle zuerst einen Zielordner.";
 "error.destinationExists" = "Am Ziel existiert bereits etwas: %@. Verschiebe oder lösche es, bevor du fortfährst.";
@@ -31,17 +39,23 @@
 "error.destinationUnavailable" = "Der Zielordner ist nicht verfügbar: %@. Ist das Laufwerk angeschlossen?";
 "error.launchAtLogin" = "Anmeldeobjekt konnte nicht geändert werden: %@";
 "error.notASymlink" = "%@ ist kein symbolischer Link.";
+"error.protectedFolder" = "%@ gehört zu einer Sandbox-App und kann nicht verschoben werden.";
 "error.quitBeforeRestore" = "Beende %@, bevor du die Daten wiederherstellst.";
 "error.targetMissing" = "Das Ziel des Links wurde nicht gefunden: %@. Ist das Laufwerk angeschlossen?";
 
+"folder.blocked" = "Durch macOS-Datenschutz blockiert – benötigt Festplattenvollzugriff";
 "folder.broken" = "Defekter Link → %@";
 "folder.local" = "Auf diesem Mac";
 "folder.localSize" = "Auf diesem Mac · %@";
+"folder.protected" = "Von macOS geschützt – Daten von Sandbox-Apps können nicht verschoben werden";
 "folder.remove.help" = "Aus der Liste entfernen (löscht nichts)";
 "folder.reveal.help" = "Im Finder zeigen";
 
 "folderKind.applicationSupport" = "Application Support";
+"folderKind.caches" = "Caches";
+"folderKind.container" = "Sandbox-Container";
 "folderKind.custom" = "Manuell";
+"folderKind.groupContainer" = "Gruppen-Container";
 "folderKind.home" = "Benutzerordner";
 
 "main.footer" = "%1$ld Apps · %2$ld ausstehend";
