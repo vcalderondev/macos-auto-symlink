@@ -1,0 +1,79 @@
+/* AutoSymlink — en */
+
+"action.moveAndLink" = "Move & Link";
+"action.restore" = "Restore";
+
+"app.addFolder" = "Add Folder…";
+"app.noFolders" = "No folders found. Open the app once or add a folder manually.";
+"app.pending" = "Pending";
+"app.pending.help" = "Will be linked when you quit the app";
+"app.summary.broken" = "Broken: %ld";
+"app.summary.linked" = "Linked: %ld";
+"app.summary.local" = "Local: %ld";
+"app.summary.none" = "No data folders found";
+
+"common.cancel" = "Cancel";
+
+"confirm.message" = "Folders to move: %1$ld. They will be moved to %2$@ and replaced with symbolic links. Quit the app before continuing.";
+"confirm.title" = "Move the data of %@?";
+
+"destination.choose" = "Choose…";
+"destination.notSet" = "Not set — choose where to store your apps’ data";
+"destination.reveal" = "Show in Finder";
+"destination.title" = "Destination folder";
+"destination.unavailable" = "Not available — is the drive connected?";
+
+"error.alreadySymlink" = "%@ is already a symbolic link.";
+"error.chooseDestinationFirst" = "Choose a destination folder first.";
+"error.destinationExists" = "Something already exists at the destination: %@. Move or delete it before continuing.";
+"error.destinationInLibrary" = "Choose a folder outside ~/Library that isn’t your home folder.";
+"error.destinationInsideSource" = "The destination folder can’t be inside the folder being moved.";
+"error.destinationUnavailable" = "The destination folder is not available: %@. Is the drive connected?";
+"error.launchAtLogin" = "Couldn’t change the login item: %@";
+"error.notASymlink" = "%@ is not a symbolic link.";
+"error.quitBeforeRestore" = "Quit %@ before restoring its data.";
+"error.targetMissing" = "The link’s target can’t be found: %@. Is the drive connected?";
+
+"folder.broken" = "Broken link → %@";
+"folder.local" = "On this Mac";
+"folder.localSize" = "On this Mac · %@";
+"folder.remove.help" = "Remove from the list (deletes nothing)";
+"folder.reveal.help" = "Show in Finder";
+
+"folderKind.applicationSupport" = "Application Support";
+"folderKind.custom" = "Manual";
+"folderKind.home" = "Home folder";
+
+"main.footer" = "%1$ld apps · %2$ld pending";
+"main.launchAtLogin" = "Open at login";
+"main.noMatches" = "No matching apps.";
+"main.onlyWithData" = "Only apps with data";
+"main.rescan.help" = "Rescan applications";
+"main.scanning" = "Looking for applications…";
+"main.search" = "Search apps";
+
+"menu.open" = "Open AutoSymlink…";
+"menu.pending" = "Apps waiting to be linked: %ld";
+"menu.quit" = "Quit AutoSymlink";
+"menu.rescan" = "Rescan Applications";
+
+"message.appRunningPending" = "%@ is open. Its data will be moved automatically when you quit it.";
+"message.destinationSet" = "Destination: %@";
+"message.linked" = "%1$@: folders moved and linked: %2$ld";
+"message.newAppPendingNoDestination" = "Choose a destination folder. The app was added to the pending list.";
+"message.restored" = "%@ is back in its original location.";
+
+"notification.action.ignore" = "Not Now";
+"notification.action.link" = "Move & Link";
+"notification.error.title" = "Problem with %@";
+"notification.linked.body" = "Folders moved to your destination: %ld";
+"notification.linked.title" = "%@ data linked";
+"notification.newApp.body" = "Move its data (Application Support and home folder) to your destination and leave symbolic links?";
+"notification.newApp.title" = "New app: %@";
+"notification.waiting.body" = "Its data will be moved after you open it for the first time and quit it.";
+"notification.waiting.title" = "%@ is waiting";
+
+"panel.addFolder.prompt" = "Add";
+"panel.addFolder.title" = "Add a data folder for %@";
+"panel.destination.prompt" = "Use This Folder";
+"panel.destination.title" = "Choose where to store your apps’ data";
