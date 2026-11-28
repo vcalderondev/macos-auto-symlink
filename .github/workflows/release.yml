@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Build app
+        run: |
+          echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+          VERSION="${GITHUB_REF_NAME#v}" ./build.sh
+
+      - name: Self-test
+        run: build/AutoSymlink.app/Contents/MacOS/AutoSymlink --self-test
+
+      - name: Package
+        run: |
+          ZIP="AutoSymlink-$VERSION.zip"
+          ditto -c -k --keepParent build/AutoSymlink.app "$ZIP"
+          shasum -a 256 "$ZIP" > "$ZIP.sha256"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "AutoSymlink-$VERSION.zip" "AutoSymlink-$VERSION.zip.sha256" \
+            --title "AutoSymlink $VERSION" --generate-notes --verify-tag
