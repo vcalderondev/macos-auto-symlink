@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security issue or data-loss bug
+    url: https://github.com/vcalderondev/macos-auto-symlink/security/advisories/new
+    about: Please report these privately.

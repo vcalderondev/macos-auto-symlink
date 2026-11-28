@@ -1,0 +1,45 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! If the bug can cause **data loss**, please report it privately via
+        Security → Report a vulnerability instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Choose a destination on an external drive
+        2. Click "Move & Link" on …
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: AutoSymlink version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version
+      placeholder: "macOS 27.3"
+    validations:
+      required: true
+  - type: textarea
+    id: scan
+    attributes:
+      label: Scan output (optional)
+      description: Output of `/Applications/AutoSymlink.app/Contents/MacOS/AutoSymlink --scan` for the affected app.
+      render: text
